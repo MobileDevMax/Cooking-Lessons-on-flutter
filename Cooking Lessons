@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(CookingLearningApp());
+
+class CookingLearningApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Cooking Lessons',
+      theme: ThemeData(
+        primarySwatch: Colors.orange,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+      ),
+      home: LessonListScreen(),
+    );
+  }
+}
+
+class Lesson {
+  final String title;
+  final String description;
+  final String content;
+
+  Lesson({required this.title, required this.description, required this.content});
+}
+
+final List<Lesson> lessons = [
+  Lesson(
+    title: 'Making hamburger',
+    description: 'Learn how to cook a classic hamburger.',
+    content: 'Step 1: Prepare ingredients...\nStep 2: Make the broth...\n...',
+  ),
+  Lesson(
+    title: 'Baking Homemade Pizza',
+    description: 'Easy recipe for homemade pizza.',
+    content: 'Step 1: Knead the dough...\nStep 2: Add toppings...\n...',
+  ),
+];
+
+class LessonListScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Cooking Lessons'),
+      ),
+      body: ListView.builder(
+        itemCount: lessons.length,
+        itemBuilder: (context, index) {
+          final lesson = lessons[index];
+          return Card(
+            margin: EdgeInsets.all(8.0),
+            child: ListTile(
+              title: Text(lesson.title),
+              subtitle: Text(lesson.description),
+              trailing: Icon(Icons.arrow_forward),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => LessonDetailScreen(lesson: lesson),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class LessonDetailScreen extends StatelessWidget {
+  final Lesson lesson;
+
+  LessonDetailScreen({required this.lesson});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(lesson.title),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(lesson.content, style: TextStyle(fontSize: 16)),
+            SizedBox(height: 20),
+            ElevatedButton(
+              onPressed: () {
+              },
+              child: Text('Watch Video'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
